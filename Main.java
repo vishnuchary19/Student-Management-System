@@ -15,6 +15,7 @@ public class Main {
             System.out.println("4. Update Student");
             System.out.println("5. Delete Student");
             System.out.println("6. Exit");
+            System.out.println("7. Calculate Average Marks");
 
             System.out.print("Enter your choice: ");
             int choice = sc.nextInt();
@@ -118,6 +119,21 @@ public class Main {
         System.out.println("Exiting...");
         sc.close();
         return;
+        case 7:
+    if (students.isEmpty()) {
+        System.out.println("No students available!");
+    } else {
+        double total = 0;
+
+        for (Student student : students) {
+            total += student.marks;
+        }
+
+        double average = total / students.size();
+        System.out.println("Average Marks: " + average);
+    }
+    break;
+    
 
     default:
         System.out.println("Invalid choice!");
